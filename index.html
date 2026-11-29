@@ -1,114 +1,374 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prajwal Neupane | Electronics & Telecom Engineering Portfolio</title>
-    <!-- Tailwind CSS Script -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0D0D0D;
-        }
-        .serif-font {
-            font-family: 'Playfair Display', serif;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prajwal Neupane – Electronics, Communication and Information Engineering</title>
+<meta name="description" content="Portfolio of Prajwal Neupane, bachelor’s student in Electronics, Communication and Information Engineering at TU.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F5F8; --panel:#FFFFFF; --ink:#101C2E; --muted:#51607A; --grid:#D5DDE6;
+  --trace:#1F4FE0; --amber:#E8A700; --on-trace:#FFFFFF;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0C1424; --panel:#131E34; --ink:#E8EEF8; --muted:#9AA9C4; --grid:#22304B;
+    --trace:#6C93FF; --amber:#F5C033; --on-trace:#0C1424; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0C1424; --panel:#131E34; --ink:#E8EEF8; --muted:#9AA9C4; --grid:#22304B;
+  --trace:#6C93FF; --amber:#F5C033; --on-trace:#0C1424; color-scheme:dark;
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:48px 48px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;background:var(--paper);opacity:.82;z-index:-1}
+a{color:var(--trace)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:1px solid var(--grid)}
+body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:21}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{font:800 1.15rem var(--head);text-decoration:none;color:var(--ink)}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto}
+.nav li a{display:block;padding:8px 10px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;border-radius:6px;white-space:nowrap}
+.nav li a:hover{color:var(--ink);background:var(--panel)}
+.theme{border:1px solid var(--grid);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 .9rem var(--body);cursor:pointer}
+
+.hero{padding:56px 0 40px}
+.hero h1{font-size:clamp(2.6rem,9vw,5.6rem);font-weight:800;letter-spacing:-.03em;max-width:12ch}
+.hero .role{font:500 clamp(1.1rem,2.6vw,1.45rem)/1.35 var(--head);margin:18px 0 0;max-width:34ch;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 34px}
+.btn{display:inline-block;padding:12px 20px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.btn.main{background:var(--trace);border-color:var(--trace);color:var(--on-trace)}
+.btn:hover{transform:translateY(-1px)}
+.scope{background:var(--panel);border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.scope canvas{display:block;width:100%;height:220px}
+.scope-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 14px;border-top:2px solid var(--ink)}
+.scope-bar p{margin:0;color:var(--muted);font-size:.95rem;flex:1 1 220px}
+.seg{display:flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--ink);padding:7px 14px;font:600 .95rem var(--body);cursor:pointer}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+section{padding:56px 0}
+section>.wrap>h2{font-size:clamp(1.9rem,4.5vw,2.8rem);margin-bottom:8px}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 28px}
+.about{display:grid;gap:28px;grid-template-columns:1fr}
+.facts{background:var(--panel);border:1px solid var(--grid);border-radius:10px;padding:18px 20px;margin:0}
+.facts dt{font-weight:600;color:var(--muted);font-size:.9rem}
+.facts dd{margin:0 0 12px;font-weight:600}
+.facts dd:last-child{margin:0}
+.about p{margin:0 0 14px;max-width:62ch}
+
+.timeline{list-style:none;margin:0;padding:0 0 0 22px;border-left:3px solid var(--trace)}
+.timeline li{position:relative;padding:0 0 26px 18px}
+.timeline li::before{content:"";position:absolute;left:-31px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:3px solid var(--trace)}
+.timeline h3{font-size:1.2rem}
+.timeline .when{color:var(--muted);font-size:.95rem;margin:2px 0 4px}
+.timeline p{margin:0;max-width:60ch}
+
+.skills{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.skill{background:var(--panel);border:1px solid var(--grid);border-radius:10px;padding:18px}
+.skill h3{font-size:1.1rem;margin-bottom:10px}
+.skill ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.skill li{border:1px solid var(--grid);background:var(--paper);border-radius:6px;padding:4px 10px;font-size:.95rem}
+
+.filters{margin:0 0 20px}
+.projects{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.project{background:var(--panel);border:2px solid var(--ink);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.project[hidden]{display:none}
+.project h3{font-size:1.3rem}
+.project p{margin:0;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.tags li{background:var(--amber);color:#101C2E;border-radius:5px;padding:2px 9px;font-size:.88rem;font-weight:600}
+.project a{margin-top:auto;font-weight:600}
+
+.cols{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--panel);border:1px solid var(--grid);border-radius:10px;padding:18px}
+.card h3{font-size:1.1rem;margin-bottom:6px}
+.card p{margin:0;color:var(--muted)}
+
+.contact{background:var(--ink);color:var(--paper)}
+.contact h2{color:var(--paper)}
+.contact .lead{color:var(--grid)}
+.contact a{color:var(--amber);font-weight:600}
+.contact ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:1.15rem}
+footer{padding:22px 0;color:var(--muted);font-size:.95rem}
+
+/* colour layer */
+:root{--pink:#F0479A;--teal:#14B8A6;--violet:#8B5CF6;--orange:#FF7A1A}
+.hero h1{text-shadow:3px 3px 0 var(--amber),6px 6px 0 var(--pink)}
+.btn.main{background:var(--pink);border-color:var(--pink);color:#101C2E}
+.btn:hover{background:var(--amber);border-color:var(--amber);color:#101C2E}
+.nav li a:hover{box-shadow:inset 0 -3px 0 var(--pink)}
+.scope{background:#0B1226;border-color:var(--violet);box-shadow:8px 8px 0 var(--teal)}
+.scope .scope-bar{border-top-color:var(--violet)}
+.scope-bar p{color:#C7D2EA}
+.scope .seg{border-color:#C7D2EA}
+.scope .seg button{color:#E8EEF8}
+.scope .seg button+button{border-left-color:#C7D2EA}
+.scope .seg button[aria-pressed="true"]{background:var(--amber);color:#101C2E}
+section>.wrap>h2{display:inline-block;box-shadow:inset 0 -.3em 0 var(--sec,var(--pink))}
+#about{--sec:var(--pink);background:color-mix(in srgb,var(--pink) 11%,transparent)}
+#education{--sec:var(--teal);background:color-mix(in srgb,var(--teal) 12%,transparent)}
+#skills{--sec:var(--violet);background:color-mix(in srgb,var(--violet) 12%,transparent)}
+#projects{--sec:var(--orange);background:color-mix(in srgb,var(--orange) 12%,transparent)}
+#more{--sec:var(--trace);background:color-mix(in srgb,var(--trace) 11%,transparent)}
+.facts{border-top:6px solid var(--pink)}
+.timeline{border-left-color:var(--teal)}
+.timeline li{--d:var(--teal)}
+.timeline li:nth-child(2){--d:var(--pink)}
+.timeline li:nth-child(3){--d:var(--orange)}
+.timeline li::before{border-color:var(--d)}
+.skill{--c:var(--pink);border-top:6px solid var(--c)}
+.skill:nth-child(2){--c:var(--teal)}
+.skill:nth-child(3){--c:var(--violet)}
+.skill:nth-child(4){--c:var(--orange)}
+.skill li{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--panel))}
+.project{--c:var(--orange);box-shadow:6px 6px 0 var(--c)}
+.project:nth-child(2){--c:var(--teal)}
+.project:nth-child(3){--c:var(--violet)}
+.project:nth-child(4){--c:var(--pink)}
+.tags li{background:var(--c);color:#101C2E}
+.card{--c:var(--teal);border-left:6px solid var(--c)}
+.card:nth-child(2){--c:var(--pink)}
+.card:nth-child(3){--c:var(--violet)}
+.contact{background:linear-gradient(135deg,#5B34D6,#D6277F);color:#fff}
+.contact h2,.contact .lead{color:#fff}
+.contact h2{box-shadow:inset 0 -.3em 0 var(--amber)}
+.contact a{color:#fff;text-decoration:underline}
+@media (min-width:820px){.about{grid-template-columns:1.6fr 1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
 </head>
-<body class="text-white min-h-screen flex flex-col justify-between p-6 overflow-x-hidden selection:bg-white/20">
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Prajwal Neupane</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#more">Achievements</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme" id="theme" type="button" aria-label="Switch colour theme">Theme</button>
+  </div>
+</header>
 
-    <!-- Top Navigation Layer -->
-    <header class="w-full max-w-7xl mx-auto flex items-center justify-between z-50 fixed top-6 left-1/2 -translate-x-1/2 px-6">
-        <!-- Brand Identity / Student Info -->
-        <div class="flex flex-col">
-            <span class="font-medium tracking-tight text-sm">Prajwal Neupane</span>
-            <span class="text-xs text-neutral-500">Electronics, Info & Telecom Engineer</span>
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1>Prajwal Neupane</h1>
+    <p class="role">Electronics, Communication and Information Engineering student at TU, building and studying how signals carry information.</p>
+    <div class="btns">
+      <a class="btn main" href="#projects">See my projects</a>
+      <a class="btn" href="#contact">Get in touch</a>
+      <a class="btn" href="resume.pdf" download>Download CV</a>
+    </div>
+    <div class="scope">
+      <canvas id="scope" role="img" aria-label="Animated oscilloscope showing a message signal, an amplitude modulated carrier, or a frequency modulated carrier"></canvas>
+      <div class="scope-bar">
+        <div class="seg" role="group" aria-label="Signal type">
+          <button type="button" data-mode="msg" aria-pressed="false">Message</button>
+          <button type="button" data-mode="am" aria-pressed="true">AM</button>
+          <button type="button" data-mode="fm" aria-pressed="false">FM</button>
         </div>
+        <p id="scope-note"></p>
+      </div>
+    </div>
+  </div>
+</section>
 
-        <!-- Centered Glassmorphic Navigation Pill -->
-        <nav class="bg-neutral-900/40 backdrop-blur-md border border-white/5 rounded-full p-1 flex items-center shadow-2xl shadow-black/50">
-            <a href="#projects" class="px-5 py-1.5 text-xs font-medium bg-white/10 rounded-full transition-all duration-200 shadow-inner">Projects</a>
-            <a href="#skills" class="px-5 py-1.5 text-xs font-medium text-neutral-400 hover:text-white transition-all duration-200">Skills</a>
-            <a href="#about" class="px-5 py-1.5 text-xs font-medium text-neutral-400 hover:text-white transition-all duration-200">About</a>
-        </nav>
+<section id="about">
+  <div class="wrap">
+    <h2>About me</h2>
+    <div class="about">
+      <div>
+        <p>I’m a bachelor’s student in Electronics, Communication and Information Engineering at TU. I like the point where hardware meets data: circuits that sense the world, radios that carry it, and code that makes sense of it.</p>
+        <p>I’m looking for internships and project work in communication systems, embedded electronics and networking, where I can learn from a team and ship something that works.</p>
+      </div>
+      <dl class="facts">
+        <dt>Studying</dt><dd>B.E. Electronics, Communication and Information Engineering</dd>
+        <dt>University</dt><dd>TU</dd>
+        <dt>Interests</dt><dd>Communication systems, embedded systems, signal processing</dd>
+        <dt>Open to</dt><dd>Internships, research and team projects</dd>
+      </dl>
+    </div>
+  </div>
+</section>
 
-        <!-- Right Utility Links (Fully Functional & Direct) -->
-        <div class="flex items-center gap-6 text-xs text-neutral-400 font-medium">
-            <a href="https://github.com/prajwalneupane494" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors duration-200 flex items-center gap-0.5">GitHub <span class="text-[10px]">↗</span></a>
-            <a href="https://linkedin.com/in/prajwalneupane494" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors duration-200 flex items-center gap-0.5">LinkedIn <span class="text-[10px]">↗</span></a>
-            <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors duration-200 flex items-center gap-0.5">Resume <span class="text-[10px]">↗</span></a>
-        </div>
-    </header>
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <p class="lead">Update the dates and course names to match your own record.</p>
+    <ol class="timeline">
+      <li><h3>B.E. in Electronics, Communication and Information Engineering</h3><p class="when">TU · 2023 – present</p><p>Core courses: Circuit Theory, Digital Logic, Signals and Systems, Electromagnetics, Communication Systems, Microprocessors.</p></li>
+      <li><h3>Higher secondary (+2), Science</h3><p class="when">Your school · 20XX – 20XX</p><p>Physics, Mathematics and Computer Science.</p></li>
+      <li><h3>Secondary education (SEE)</h3><p class="when">Your school · 20XX</p><p>Add your GPA or division here.</p></li>
+    </ol>
+  </div>
+</section>
 
-    <!-- Main Hero Workspace -->
-    <main class="flex-1 flex items-center justify-center pt-24 pb-12 w-full max-w-5xl mx-auto px-4">
-        <!-- Premium Mockup Window Container -->
-        <div class="w-full bg-gradient-to-b from-neutral-900/80 to-neutral-950/90 border border-neutral-800 rounded-xl aspect-[16/10] max-h-[580px] shadow-2xl shadow-black/80 flex flex-col overflow-hidden relative group">
-            
-            <!-- Window Header (Terminal/IDE Controls) -->
-            <div class="flex items-center justify-between px-4 py-3 border-b border-white/[0.03] bg-neutral-900/30">
-                <div class="flex items-center gap-1.5">
-                    <div class="w-3 h-3 rounded-full bg-[#FF5F56]/80"></div>
-                    <div class="w-3 h-3 rounded-full bg-[#FFBD2E]/80"></div>
-                    <div class="w-3 h-3 rounded-full bg-[#27C93F]/80"></div>
-                </div>
-                <div class="text-neutral-600 font-mono text-xs tracking-widest">firmware.bin</div>
-                <div class="text-neutral-700 font-light text-xl pointer-events-none">+</div>
-            </div>
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="lead">Keep only what you can talk about in an interview.</p>
+    <div class="skills">
+      <div class="skill"><h3>Electronics</h3><ul><li>Circuit design</li><li>Arduino</li><li>ESP32</li><li>PCB basics</li><li>Soldering</li></ul></div>
+      <div class="skill"><h3>Communication</h3><ul><li>Analog and digital modulation</li><li>Antennas</li><li>Computer networks</li><li>Wireless basics</li></ul></div>
+      <div class="skill"><h3>Programming</h3><ul><li>C / C++</li><li>Python</li><li>MATLAB</li><li>Git</li></ul></div>
+      <div class="skill"><h3>Tools</h3><ul><li>Proteus</li><li>Multisim</li><li>KiCad</li><li>Wireshark</li><li>LaTeX</li></ul></div>
+    </div>
+  </div>
+</section>
 
-            <!-- Internal Canvas Content Layout -->
-            <div class="flex-1 flex flex-col justify-between p-8 md:p-14 relative z-10">
-                
-                <!-- Main Value Statement for Telecom/Electronics -->
-                <h1 class="text-3xl md:text-5xl font-light tracking-tight max-w-4xl leading-[1.25]">
-                    I design embedded hardware, analyze high-frequency signals & architect the future of network <span class="serif-font italic text-neutral-300 drop-shadow-[0_0_25px_rgba(255,255,255,0.15)]">communication.</span>
-                </h1>
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="lead">These are sample entries. Replace each one with a real project, and link to its code or report.</p>
+    <div class="seg filters" role="group" aria-label="Filter projects">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="embedded" aria-pressed="false">Embedded</button>
+      <button type="button" data-filter="comms" aria-pressed="false">Communication</button>
+      <button type="button" data-filter="software" aria-pressed="false">Software</button>
+    </div>
+    <div class="projects">
+      <article class="project" data-cat="embedded"><h3>Smart room monitor</h3><p>ESP32 board that logs temperature, humidity and light, and shows live readings on a web dashboard.</p><ul class="tags"><li>ESP32</li><li>C++</li><li>MQTT</li></ul><a href="#contact">View code</a></article>
+      <article class="project" data-cat="comms"><h3>AM and FM modulation lab</h3><p>MATLAB simulation comparing AM and FM against noise, with plots of spectrum and signal-to-noise ratio.</p><ul class="tags"><li>MATLAB</li><li>Signals</li></ul><a href="#contact">Read report</a></article>
+      <article class="project" data-cat="software"><h3>Network packet visualiser</h3><p>Python tool that reads packet captures and charts traffic by protocol and by time.</p><ul class="tags"><li>Python</li><li>Wireshark</li></ul><a href="#contact">View code</a></article>
+      <article class="project" data-cat="embedded"><h3>Line-following robot</h3><p>Arduino robot with IR sensors and PID steering, built with a three-person team.</p><ul class="tags"><li>Arduino</li><li>PID</li></ul><a href="#contact">View code</a></article>
+    </div>
+  </div>
+</section>
 
-                <!-- Tailored Tech Stack Tags -->
-                <div class="flex flex-wrap gap-2 my-4">
-                    <span class="text-[10px] uppercase tracking-wider bg-white/5 border border-white/10 px-2.5 py-1 rounded text-neutral-400">Embedded C / Python</span>
-                    <span class="text-[10px] uppercase tracking-wider bg-white/5 border border-white/10 px-2.5 py-1 rounded text-neutral-400">MATLAB / Simulink</span>
-                    <span class="text-[10px] uppercase tracking-wider bg-white/5 border border-white/10 px-2.5 py-1 rounded text-neutral-400">Proteus / KiCad (PCB)</span>
-                    <span class="text-[10px] uppercase tracking-wider bg-white/5 border border-white/10 px-2.5 py-1 rounded text-neutral-400">DSP & IoT Networking</span>
-                </div>
+<section id="more">
+  <div class="wrap">
+    <h2>Achievements and activities</h2>
+    <p class="lead">Add certificates, competitions, clubs and volunteering.</p>
+    <div class="cols">
+      <div class="card"><h3>Certifications</h3><p>Add courses such as Cisco Networking Basics, Coursera Signal Processing, or an embedded systems course.</p></div>
+      <div class="card"><h3>Competitions and clubs</h3><p>Add hackathons, robotics competitions, and your role in your college’s engineering or IEEE student club.</p></div>
+      <div class="card"><h3>Publications and talks</h3><p>Add papers, posters or presentations if you have any.</p></div>
+    </div>
+  </div>
+</section>
 
-                <!-- Secondary Context Details & Indicator -->
-                <div class="flex flex-col md:flex-row items-end justify-between gap-6">
-                    <!-- Anchor Context Info -->
-                    <div class="text-xs md:text-sm text-neutral-400 max-w-md leading-relaxed space-y-1">
-                        <p class="text-neutral-200">Undergraduate Student at Tribhuvan University.</p>
-                        <p class="text-neutral-500">Specializing in signal processing, wireless networks, and microcontrollers.</p>
-                    </div>
-                    
-                    <!-- Micro Scroll Arrow Link -->
-                    <a href="#projects" class="text-neutral-500 hover:text-white transition-colors duration-200 text-sm font-mono animate-bounce mr-2 hidden md:block">
-                        [compile_projects] ↓
-                    </a>
-                </div>
-            </div>
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="lead">Replace these placeholders with your real details.</p>
+    <ul>
+      <li>Email: <a href="mailto:your.email@example.com">your.email@example.com</a></li>
+      <li>GitHub: <a href="https://github.com/">github.com/your-username</a></li>
+      <li>LinkedIn: <a href="https://www.linkedin.com/">linkedin.com/in/your-name</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Prajwal Neupane</div></footer>
 
-            <!-- Ambient Background Glow inside container -->
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.02),transparent_50%)] pointer-events-none"></div>
-        </div>
-    </main>
+<script>
+(function(){
+  document.getElementById('yr').textContent = new Date().getFullYear();
 
-    <!-- Content Sections for Navigation (Placeholder for smooth scroll target) -->
-    <div id="projects" class="h-16"></div>
-    <div id="skills" class="h-16"></div>
-    <div id="about" class="h-16"></div>
+  // Theme toggle (per-viewer, guarded storage)
+  var root = document.documentElement, tbtn = document.getElementById('theme');
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  tbtn.addEventListener('click', function(){
+    var dark = getComputedStyle(root).colorScheme === 'dark';
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
 
-    <!-- Footer Space Holder -->
-    <footer class="w-full text-center py-2 text-[10px] text-neutral-600 pointer-events-none font-mono">
-        &copy; 2026 &bull; Designed for hardware & network precision.
-    </footer>
+  // Project filter
+  var fbtns = document.querySelectorAll('[data-filter]');
+  fbtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      fbtns.forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+      var f = b.dataset.filter;
+      document.querySelectorAll('.project').forEach(function(p){
+        p.hidden = !(f === 'all' || p.dataset.cat === f);
+      });
+    });
+  });
 
+  // Oscilloscope
+  var cv = document.getElementById('scope'), ctx = cv.getContext('2d');
+  var note = document.getElementById('scope-note');
+  var notes = {
+    msg: 'The message: a slow signal carrying the information.',
+    am: 'AM: the message changes the height of a fast carrier wave.',
+    fm: 'FM: the message changes how tightly the carrier wave is packed.'
+  };
+  var mode = 'am', t = 0, dpr = 1, W = 0, H = 0;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function size(){
+    dpr = window.devicePixelRatio || 1;
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function css(n){ return getComputedStyle(root).getPropertyValue(n).trim(); }
+
+  function draw(){
+    var grid = '#22304B', trace = '#2EE6C5', amber = '#FFC933';
+    ctx.clearRect(0,0,W,H);
+    ctx.lineWidth = 1; ctx.strokeStyle = grid;
+    ctx.beginPath();
+    for (var x = 0; x <= W; x += W/10){ ctx.moveTo(x,0); ctx.lineTo(x,H); }
+    for (var y = 0; y <= H; y += H/6){ ctx.moveTo(0,y); ctx.lineTo(W,y); }
+    ctx.stroke();
+
+    var fc = 14, fm = 1.2, mid = H/2, amp = H*0.36;
+    function msg(u){ return Math.sin(2*Math.PI*fm*(u - t)); }
+    // faint message envelope for reference
+    if (mode !== 'msg'){
+      ctx.strokeStyle = amber; ctx.lineWidth = 2; ctx.setLineDash([6,6]); ctx.beginPath();
+      for (var i = 0; i <= W; i += 3){ var m = msg(i/W); i ? ctx.lineTo(i, mid - m*amp) : ctx.moveTo(i, mid - m*amp); }
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    ctx.strokeStyle = mode === 'msg' ? amber : trace; ctx.lineWidth = 2.5; ctx.beginPath();
+    for (var j = 0; j <= W; j += 1.5){
+      var u = j/W, v;
+      if (mode === 'msg') v = msg(u);
+      else if (mode === 'am') v = (0.55 + 0.45*msg(u)) * Math.sin(2*Math.PI*fc*u);
+      else v = Math.sin(2*Math.PI*fc*u + 4*msg(u)*0.8);
+      j ? ctx.lineTo(j, mid - v*amp) : ctx.moveTo(j, mid - v*amp);
+    }
+    ctx.stroke();
+  }
+  function loop(){ t += 0.0035; draw(); requestAnimationFrame(loop); }
+
+  function setMode(m){
+    mode = m; note.textContent = notes[m];
+    document.querySelectorAll('[data-mode]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.mode === m); });
+    if (reduce) draw();
+  }
+  document.querySelectorAll('[data-mode]').forEach(function(b){ b.addEventListener('click', function(){ setMode(b.dataset.mode); }); });
+  window.addEventListener('resize', function(){ size(); draw(); });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+  tbtn.addEventListener('click', function(){ setTimeout(draw, 0); });
+
+  size(); setMode('am'); draw();
+  if (!reduce) requestAnimationFrame(loop);
+})();
+</script>
 </body>
 </html>
